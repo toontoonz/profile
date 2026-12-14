@@ -7,6 +7,11 @@ export interface Project {
   githubUrl?: string;
   liveUrl?: string;
   image?: string;
+  demoAccounts?: {
+    label: string;
+    username: string;
+    password: string;
+  }[];
 }
 
 // Experience types

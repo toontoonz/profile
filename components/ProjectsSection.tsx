@@ -94,6 +94,25 @@ export default function ProjectsSection() {
                   ))}
                 </div>
 
+                {/* Demo credentials */}
+                {project.demoAccounts && (
+                  <div className="mb-5 space-y-3 rounded-lg border border-border bg-background/50 p-3 text-xs font-mono">
+                    {project.demoAccounts.map((account) => (
+                      <div key={account.label}>
+                        <p className="mb-1 text-primary/80">{account.label}</p>
+                        <p className="text-foreground">
+                          <span className="text-muted">user: </span>
+                          {account.username}
+                        </p>
+                        <p className="text-foreground">
+                          <span className="text-muted">pass: </span>
+                          {account.password}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
                 {/* Links */}
                 <div className="flex items-center gap-4">
                   {project.githubUrl && (

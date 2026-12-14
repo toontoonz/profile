@@ -27,38 +27,4 @@ export const projects: Project[] = [
       { label: "driver", username: "demo_driver", password: "password123" },
     ],
   },
-  {
-    id: "3",
-    title: "AI Chat Assistant",
-    description:
-      "An intelligent chatbot powered by OpenAI with context-aware conversations, markdown rendering, and conversation history.",
-    techStack: ["Next.js", "OpenAI API", "TypeScript", "Prisma", "Vercel AI SDK"],
-    githubUrl: "https://github.com",
-  },
-  {
-    id: "4",
-    title: "Real-time Analytics Dashboard",
-    description:
-      "A data visualization dashboard with real-time charts, custom widgets, and exportable reports for business intelligence.",
-    techStack: ["Vue.js", "D3.js", "Python", "FastAPI", "WebSocket"],
-    githubUrl: "https://github.com",
-    liveUrl: "https://example.com",
-  },
-  {
-    id: "5",
-    title: "DevOps Monitoring Tool",
-    description:
-      "A comprehensive monitoring solution for microservices with alerting, log aggregation, and performance metrics.",
-    techStack: ["React", "Go", "Docker", "Prometheus", "Grafana"],
-    githubUrl: "https://github.com",
-  },
-  {
-    id: "6",
-    title: "Social Media API",
-    description:
-      "A RESTful API for a social media platform with authentication, media uploads, feed algorithms, and rate limiting.",
-    techStack: ["Node.js", "Express", "Redis", "PostgreSQL", "JWT"],
-    githubUrl: "https://github.com",
-    liveUrl: "https://example.com",
-  },
 ];

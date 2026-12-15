@@ -22,7 +22,7 @@ export default function ProjectsSection() {
           }`}
         >
           <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-            Featured <span className="gradient-text">Projects</span>
+            Personal <span className="gradient-text">Projects</span>
           </h2>
           <p className="text-muted max-w-lg mx-auto">
             A selection of projects I&apos;ve built that showcase my skills and

@@ -1,13 +1,11 @@
 "use client";
 
-import { useState } from "react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { skillCategories } from "@/data/skills";
 
 export default function SkillsSection() {
-  const [activeTab, setActiveTab] = useState(0);
   const { ref: sectionRef, isVisible } = useScrollAnimation<HTMLElement>();
-  const { ref: barsRef, isVisible: barsVisible } =
+  const { ref: gridRef, isVisible: gridVisible } =
     useScrollAnimation<HTMLDivElement>({ rootMargin: "0px 0px -80px 0px" });
 
   return (
@@ -22,7 +20,7 @@ export default function SkillsSection() {
         <div className="absolute bottom-0 right-0 w-80 h-80 bg-secondary/5 rounded-full blur-3xl" />
       </div>
 
-      <div className="max-w-5xl mx-auto relative">
+      <div className="max-w-6xl mx-auto relative">
         {/* Section title */}
         <div
           className={`text-center mb-16 transition-all duration-700 ${
@@ -38,59 +36,33 @@ export default function SkillsSection() {
           <div className="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full mt-4" />
         </div>
 
-        {/* Category Tabs */}
-        <div
-          className={`flex justify-center mb-12 transition-all duration-700 delay-200 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-          }`}
-        >
-          <div className="inline-flex bg-card border border-border rounded-xl p-1 gap-1">
-            {skillCategories.map((cat, index) => (
-              <button
-                key={cat.category}
-                onClick={() => setActiveTab(index)}
-                className={`px-4 sm:px-6 py-2.5 rounded-lg text-sm font-medium transition-all duration-300 ${
-                  activeTab === index
-                    ? "bg-gradient-to-r from-primary to-secondary text-white shadow-lg shadow-primary/20"
-                    : "text-muted hover:text-foreground"
-                }`}
-              >
-                {cat.category}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Skills Grid */}
-        <div ref={barsRef} className="space-y-5">
-          {skillCategories[activeTab].skills.map((skill, index) => (
+        {/* Category cards */}
+        <div ref={gridRef} className="grid md:grid-cols-3 gap-6">
+          {skillCategories.map((cat, index) => (
             <div
-              key={skill.name}
-              className={`transition-all duration-500 ${
-                barsVisible
-                  ? "opacity-100 translate-x-0"
-                  : "opacity-0 -translate-x-8"
+              key={cat.category}
+              className={`rounded-xl bg-card border border-border p-6 hover:border-primary/40 transition-all duration-500 ${
+                gridVisible
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-8"
               }`}
               style={{
-                transitionDelay: barsVisible ? `${index * 100}ms` : "0ms",
+                transitionDelay: gridVisible ? `${index * 150}ms` : "0ms",
               }}
             >
-              <div className="flex justify-between items-center mb-2">
-                <span className="text-sm font-medium text-foreground">
-                  {skill.name}
-                </span>
-                <span className="text-sm font-mono text-primary">
-                  {barsVisible ? skill.level : 0}%
-                </span>
-              </div>
-              <div className="h-2.5 bg-card border border-border rounded-full overflow-hidden">
-                <div
-                  className="h-full bg-gradient-to-r from-primary via-secondary to-accent rounded-full transition-all duration-1000 ease-out"
-                  style={{
-                    width: barsVisible ? `${skill.level}%` : "0%",
-                    transitionDelay: `${index * 100 + 200}ms`,
-                  }}
-                />
+              <h3 className="text-lg font-semibold text-foreground mb-5 flex items-center gap-3">
+                <span className="w-1.5 h-5 rounded-full bg-gradient-to-b from-primary to-secondary" />
+                {cat.category}
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {cat.skills.map((skill) => (
+                  <span
+                    key={skill.name}
+                    className="px-3 py-1.5 text-sm rounded-lg bg-primary/10 text-foreground/90 border border-primary/20 hover:bg-primary/20 hover:border-primary/50 hover:-translate-y-0.5 transition-all duration-200"
+                  >
+                    {skill.name}
+                  </span>
+                ))}
               </div>
             </div>
           ))}

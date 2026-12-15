@@ -27,8 +27,6 @@ export interface Experience {
 // Skill types
 export interface Skill {
   name: string;
-  level: number; // 0-100
-  icon?: string;
 }
 
 export interface SkillCategory {
